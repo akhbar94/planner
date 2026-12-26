@@ -1,0 +1,394 @@
+<!-- MY LIFE | Personal Life Management Planner | Version 4.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>My Life — Personal Planner v4</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#293950;--text:#edf3fb;--muted:#9aabc1;--accent:#8bd5b2;--accentText:#10251d;--blue:#9bc7ff;--amber:#f5c879;--red:#ff9b9b;--shadow:0 14px 40px #0002}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101b2c 0,#0b1220 420px);color:var(--text);font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}body.light{color-scheme:light;--bg:#f2f5f8;--panel:#fff;--panel2:#f4f7fa;--line:#dce4ed;--text:#172435;--muted:#66778c;--accent:#247d5c;--accentText:#fff;--blue:#2868a7;--amber:#94600b;--red:#b63b3b;--shadow:0 10px 28px #14263b12;background:linear-gradient(180deg,#e9f0f5 0,#f5f7fa 420px)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{width:min(100%,760px);margin:auto;padding:17px 14px calc(38px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px color-mix(in srgb,var(--accent),transparent 45%)}
+header{padding:20px 1px 13px}.eyebrow{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(30px,8vw,42px);line-height:1.04;margin:7px 0}.sub{margin:0;color:var(--muted);font-size:12px}.clock{margin-top:10px;color:var(--blue);font-size:12px;font-variant-numeric:tabular-nums}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}.nav button{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 3px;color:var(--muted);font-size:10px}.nav button.active{background:var(--panel2);border-color:var(--accent);color:var(--accent)}.nav .ico{display:block;font-size:17px;margin-bottom:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:14px;margin-top:11px;box-shadow:var(--shadow)}.headrow{display:flex;justify-content:space-between;align-items:center;gap:9px}.headrow h2,.headrow h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:11px}.eyeline{font-size:10px;color:var(--muted);margin-top:3px}.pill{font-size:9px;font-weight:800;padding:5px 8px;border-radius:99px;background:var(--panel2);color:var(--blue);white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:13px}.day{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:7px 1px;color:var(--muted);font-size:10px}.day b{display:block;color:var(--text);font-size:13px;margin-top:2px}.day.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent),var(--panel) 88%)}.day.today:not(.active){border-color:var(--blue)}.day i{display:block;width:4px;height:4px;border-radius:50%;background:var(--accent);margin:5px auto 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:9px}.stat strong{font-size:21px;display:block;font-variant-numeric:tabular-nums}.stat span{font-size:9px;color:var(--muted)}
+.progresshead{display:flex;justify-content:space-between;font-size:12px}.percent{color:var(--accent);font-weight:850}.track{height:7px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:9px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#b5efd2);transition:width .2s}
+.group{font-size:10px;color:var(--muted);font-weight:850;letter-spacing:.13em;text-transform:uppercase;margin:18px 3px 7px}.task{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:9px;align-items:start;padding:11px 8px;border:1px solid transparent;border-radius:13px}.task+.task{margin-top:2px}.task.current{background:var(--panel2);border-color:var(--line)}.task.done{opacity:.57}.task.done .name{text-decoration:line-through;text-decoration-thickness:1.5px}.check{appearance:none;width:20px;height:20px;border:1.6px solid var(--muted);border-radius:7px;margin:2px 0 0;background:transparent;display:grid;place-items:center}.check:checked{background:var(--accent);border-color:var(--accent)}.check:checked:after{content:"✓";font-size:14px;font-weight:900;color:var(--accentText)}.time{font-size:10px;color:var(--blue);font-weight:750}.name{font-size:13px;font-weight:750;margin:2px 0}.desc{font-size:11px;color:var(--muted)}.taskmeta{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.tag{font-size:9px;padding:3px 6px;border-radius:6px;background:var(--panel2);color:var(--muted)}.status{font-size:9px;font-weight:850;padding:5px 7px;border-radius:99px;background:var(--panel2);color:var(--muted);white-space:nowrap}.status.completed{color:var(--accent)}.status.late{color:#b9aaff}.status.progress{color:var(--amber)}.status.missed{color:var(--red)}.status.anytime{color:var(--blue)}
+.btn{border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:9px 11px;font-size:11px;font-weight:750}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accentText)}.btn.ghost{background:transparent}.btn.warn{color:var(--red)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:10px;color:var(--muted);font-weight:750}.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text);outline:none}.field textarea{min-height:64px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.listrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:9px 0}.listrow:last-child{border:0}.listrow strong{font-size:12px}.listrow small{display:block;color:var(--muted);font-size:10px}.mini{padding:6px 8px;font-size:10px}
+.tabscreen{display:none}.tabscreen.active{display:block}.empty{padding:16px 3px;color:var(--muted);font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}.kpi b{font-size:23px;display:block}.kpi span{font-size:10px;color:var(--muted)}.barrow{display:grid;grid-template-columns:72px 1fr 30px;align-items:center;gap:7px;margin:9px 0;font-size:10px}.bar{height:7px;background:var(--panel2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}.notice{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px;font-size:11px;color:var(--muted);margin-top:10px}
+dialog{width:min(94%,470px);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:16px;box-shadow:0 20px 80px #0009}dialog::backdrop{background:#030812bb}dialog h3{margin:0 0 10px}.dlgfoot{display:flex;justify-content:flex-end;gap:7px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(17px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--accent);color:var(--accentText);padding:10px 14px;border-radius:99px;font-size:11px;font-weight:850;transition:.2s;white-space:nowrap;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:560px){.app{padding-top:25px}.task{padding:12px}.panel{padding:17px}}
+
+/* MY LIFE PLANNER v4 · motion + drag interactions */
+.nav button,.btn,.task,.day,.stat,.kpi,.panel{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease,opacity .22s ease}
+.nav button:active,.btn:active,.day:active{transform:scale(.97)}
+.tabscreen.active{animation:screenEnter .28s cubic-bezier(.2,.75,.25,1) both}
+@keyframes screenEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.task{transition:background .18s ease,border-color .18s ease,transform .18s ease,opacity .18s ease;position:relative}
+.task:hover{border-color:var(--line);background:var(--panel2)}
+.task.dragging{opacity:.42;transform:scale(.985);border:1px dashed var(--accent)}
+.task.drop-target{border-top:2px solid var(--accent)}
+.task .drag-handle{border:0;background:transparent;color:var(--muted);font-size:17px;line-height:1;padding:5px 7px;touch-action:none;cursor:grab;border-radius:8px}
+.task .drag-handle:active{cursor:grabbing;background:var(--panel2);color:var(--accent)}
+.task .right-actions{display:flex;align-items:center;gap:4px}
+.task .status{white-space:nowrap}
+.notice.auto{border-color:color-mix(in srgb,var(--accent),var(--line) 55%);background:color-mix(in srgb,var(--accent),var(--panel) 94%)}
+.period-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.period-tabs button{border:1px solid var(--line);background:var(--panel2);border-radius:11px;padding:10px 5px;color:var(--muted);font-size:11px;font-weight:750}
+.period-tabs button.active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent),var(--panel) 90%)}
+.period-item{display:flex;align-items:center;gap:9px;padding:11px 2px;border-bottom:1px solid var(--line);animation:itemIn .2s ease both}
+.period-item:last-child{border:0}
+.period-item label{flex:1;font-size:12px;min-width:0}
+.period-item.checked label{text-decoration:line-through;color:var(--muted)}
+.period-item button{border:0;background:transparent;color:var(--muted);font-size:16px;padding:5px}
+.period-add{display:flex;gap:7px;margin-top:12px}
+.period-add input{flex:1;min-width:0}
+.period-caption{font-size:10px;color:var(--muted);margin-top:4px}
+@keyframes itemIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+<main class="app">
+ <div class="top"><span class="brand"><i class="dot"></i> Personal dashboard</span><span id="storageState">Saved on this device</span></div>
+ <header><div class="eyebrow">Build a life with room to breathe</div><h1>My Life</h1><p class="sub">Plan your week, protect your priorities and make adjustments as life happens.</p><div class="clock" id="clock"></div></header>
+ <nav class="nav" aria-label="Main navigation" style="grid-template-columns:repeat(6,1fr)">
+  <button class="active" data-tab="today"><span class="ico">☀</span>Today</button>
+  <button data-tab="calendar"><span class="ico">▦</span>Calendar</button>
+  <button data-tab="checklists"><span class="ico">☑</span>Lists</button>
+  <button data-tab="insights"><span class="ico">↗</span>Insights</button>
+  <button data-tab="journal"><span class="ico">✎</span>Journal</button>
+  <button data-tab="settings"><span class="ico">⚙</span>Settings</button>
+ </nav>
+
+ <section class="tabscreen active" id="screen-today">
+  <section class="panel">
+   <div class="headrow"><div><h2 id="dayTitle">Today</h2><div class="eyeline" id="dateLabel"></div></div><span class="pill" id="dayKind">WORKDAY</span></div>
+   <div class="week" id="week"></div>
+   <div class="stats"><div class="stat"><strong id="doneCount">0/0</strong><span>Completed</span></div><div class="stat"><strong id="upCount">0</strong><span>Upcoming</span></div><div class="stat"><strong id="missCount">0</strong><span>Missed</span></div></div>
+   <div style="margin-top:14px"><div class="progresshead"><b>Daily progress</b><span class="percent" id="percent">0%</span></div><div class="track"><div class="fill" id="fill"></div></div><div class="eyeline" id="progressText"></div></div>
+  </section>
+  <section class="panel">
+   <div class="headrow"><h2>Schedule</h2><span class="muted" id="taskTotal"></span></div>
+   <div id="taskList"></div>
+   <div class="actions"><button class="btn primary" id="addTask">＋ Add activity</button><button class="btn" id="editTemplate">Manage routine</button><button class="btn ghost" id="resetChecks">Reset checkmarks</button></div>
+   <div class="notice">Tip: drag the ⠿ handle to reorder tasks and recalculate their time slots. When you complete a task late, remaining tasks shift automatically (if enabled in Settings). Untimed tasks stay flexible.</div>
+  </section>
+ </section>
+
+ <section class="tabscreen" id="screen-calendar">
+  <section class="panel"><div class="headrow"><h2>Weekly overview</h2><span class="muted">Select a day to plan it</span></div><div id="weekOverview"></div></section>
+  <section class="panel"><h3 style="margin:0 0 8px;font-size:14px">Schedule rules</h3><div class="muted">Your weekday and weekend templates repeat. Editing a specific date creates an override and does not change future weeks. Use “Save as recurring routine” to update that weekday's template.</div><div class="actions"><button class="btn" id="saveAsTemplate">Save selected date as recurring routine</button><button class="btn" id="clearOverride">Remove date override</button></div></section>
+ </section>
+
+ <section class="tabscreen" id="screen-checklists">
+  <section class="panel">
+   <div class="headrow"><div><h2>Recurring checklists</h2><div class="muted">A fresh checklist for each period.</div></div><span class="pill" id="periodLabel">THIS WEEK</span></div>
+   <div class="period-tabs">
+    <button class="active" data-period="weekly">Weekly</button>
+    <button data-period="monthly">Monthly</button>
+    <button data-period="yearly">Yearly</button>
+   </div>
+   <div class="period-caption" id="periodCaption"></div>
+   <div id="periodList"></div>
+   <form class="period-add" id="periodForm">
+    <input id="periodInput" type="text" maxlength="90" placeholder="Add a checklist item…" required>
+    <button class="btn primary" type="submit">Add</button>
+   </form>
+  </section>
+  <section class="panel">
+   <h3 style="font-size:14px;margin:0 0 7px">How recurring checklists work</h3>
+   <div class="muted">Weekly items reset at the start of each week, monthly items reset on the first day of each month, and yearly items reset on January 1. Your templates remain saved between periods.</div>
+  </section>
+ </section>
+
+ <section class="tabscreen" id="screen-insights">
+  <section class="panel"><div class="headrow"><h2>Last 7 days</h2><span class="pill">Consistency, not perfection</span></div><div class="kpis" style="margin-top:12px"><div class="kpi"><b id="weekRate">0%</b><span>Task completion</span></div><div class="kpi"><b id="weekDone">0</b><span>Activities completed</span></div><div class="kpi"><b id="activeDays">0/7</b><span>Days with progress</span></div><div class="kpi"><b id="journalDays">0</b><span>Journal entries</span></div></div></section>
+  <section class="panel"><h3 style="font-size:14px;margin:0 0 10px">Daily consistency</h3><div id="dailyBars"></div></section>
+  <section class="panel"><h3 style="font-size:14px;margin:0 0 10px">By life area · last 7 days</h3><div id="categoryBars"></div><p class="muted">These are completed tasks by category, not a score of your worth or productivity.</p></section>
+ </section>
+
+ <section class="tabscreen" id="screen-journal">
+  <section class="panel"><div class="headrow"><h2>Daily reflection</h2><span class="pill" id="journalDate"></span></div>
+   <div class="field"><label for="energy">Energy today</label><select id="energy"><option value="">Choose energy level</option><option>Low</option><option>Okay</option><option>Good</option><option>Excellent</option></select></div>
+   <div class="field"><label for="wins">What went well?</label><textarea id="wins" placeholder="Small wins count too…"></textarea></div>
+   <div class="field"><label for="improve">What would I improve?</label><textarea id="improve" placeholder="One thing to adjust tomorrow…"></textarea></div>
+   <div class="field"><label for="note">Other notes</label><textarea id="note" placeholder="Anything you want to remember…"></textarea></div>
+   <button class="btn primary" id="saveJournal">Save reflection</button>
+  </section>
+ </section>
+
+ <section class="tabscreen" id="screen-settings">
+  <section class="panel"><h2 style="font-size:16px;margin:0 0 10px">Planner settings</h2>
+   <div class="field"><label for="theme">Appearance</label><select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+   <div class="field"><label for="weekStart">Week starts on</label><select id="weekStart"><option value="1">Monday</option><option value="0">Sunday</option></select></div>
+   <div class="field"><label for="reminders">In-app reminders</label><select id="reminders"><option value="off">Off</option><option value="on">On while app is open</option></select></div>
+   <div class="field"><label for="autoShift">Late task adjustment</label><select id="autoShift"><option value="on">Automatically shift remaining tasks</option><option value="off">Keep original times</option></select></div>
+   <div class="actions"><button class="btn primary" id="saveSettings">Save settings</button><button class="btn" id="enableNotifications">Enable browser notifications</button></div>
+   <div class="notice">Reminders can be checked while this page is open. Reliable alerts when the app is closed require installing and hosting this as a Progressive Web App (PWA) with a service worker. Browser notifications also depend on device permissions and battery settings.</div>
+  </section>
+  <section class="panel"><h3 style="font-size:14px;margin:0 0 8px">Backup & restore</h3><p class="muted">Export your routines, date overrides, checkmarks, settings and journal to a JSON backup. Keep a copy somewhere safe.</p><div class="actions"><button class="btn primary" id="exportData">Export backup</button><button class="btn" id="importData">Import backup</button><input type="file" id="importFile" accept="application/json,.json" hidden></div></section>
+  <section class="panel"><h3 style="font-size:14px;margin:0 0 8px">Routine templates</h3><p class="muted">Choose a day in Today or Calendar, then edit its recurring routine. You can also add date-only changes without affecting the template.</p><div class="actions"><button class="btn warn" id="restoreDefaults">Restore default routines</button></div></section>
+  <section class="panel"><h3 style="font-size:14px;margin:0 0 8px">Data storage</h3><p class="muted">This version stores data in this browser on this device. It does not automatically sync with Google Sheets or another device. Export backups regularly, especially before clearing browser data.</p></section>
+ </section>
+</main>
+
+<dialog id="taskDialog"><h3 id="dialogHeading">Add activity</h3><form id="taskForm">
+ <div class="field"><label for="fName">Activity</label><input id="fName" maxlength="80" required placeholder="e.g. Evening walk"></div>
+ <div class="field"><label for="fDesc">Details</label><textarea id="fDesc" maxlength="220" placeholder="Optional notes"></textarea></div>
+ <div class="two"><div class="field"><label for="fStart">Start (optional)</label><input type="time" id="fStart"></div><div class="field"><label for="fEnd">End (optional)</label><input type="time" id="fEnd"></div></div>
+ <div class="two"><div class="field"><label for="fCategory">Life area</label><select id="fCategory"><option>Personal</option><option>Work</option><option>Health</option><option>Family</option><option>Household</option><option>Learning</option><option>Errands</option><option>Rest</option></select></div><div class="field"><label for="fPriority">Priority</label><select id="fPriority"><option>Important</option><option selected>Normal</option><option>Optional</option></select></div></div>
+ <div class="field"><label for="fPart">Schedule section</label><input id="fPart" maxlength="45" placeholder="e.g. Morning"></div>
+ <div class="dlgfoot"><button class="btn" type="button" id="cancelDialog">Cancel</button><button class="btn primary" type="submit">Save activity</button></div>
+ </form></dialog>
+<dialog id="templateDialog"><h3>Recurring routine</h3><p class="muted">Apply the activities from this date to every matching weekday. This changes the reusable template, not previous completion records.</p><div class="dlgfoot"><button class="btn" id="cancelTemplate">Cancel</button><button class="btn primary" id="confirmTemplate">Save routine</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite">Saved</div>
+
+<script>
+/* MY LIFE | Personal Life Management Planner | Local-first */
+(()=>{"use strict";
+const KEYS={plan:"mylife_templates_v3",over:"mylife_overrides_v3",done:"mylife_done_v3",journal:"mylife_journal_v3",settings:"mylife_settings_v3",periodic:"mylife_periodic_v1",periodChecks:"mylife_period_checks_v1"};
+const $=id=>document.getElementById(id),clone=x=>JSON.parse(JSON.stringify(x));
+const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const task=(id,start,end,name,desc,category,priority="Normal",part="")=>({id,start,end,name,desc,category,priority,part});
+const work=[
+ task("wake","05:45","06:00","Wake up & make bed","Water, wash up and get ready.","Personal","Normal","Morning"),
+ task("move","06:00","06:20","Light movement","Stretch or take a short walk.","Health","Normal","Morning"),
+ task("breakfast","06:20","06:50","Breakfast & get ready","Eat, shower and prepare for work.","Health","Normal","Morning"),
+ task("commute","07:00","08:00","Travel to work","Allow time for your commute.","Work","Important","Workday"),
+ task("work","08:00","17:00","Work","Main work commitment. Adjust to your actual shift.","Work","Important","Workday"),
+ task("unwind","17:00","18:00","Travel home & unwind","Take a breather after work.","Rest","Normal","Evening"),
+ task("dinner","19:00","19:45","Dinner","Have a proper meal.","Health","Normal","Evening"),
+ task("read","20:00","20:20","Reading","Read for 20 minutes.","Learning","Normal","Personal"),
+ task("tomorrow","21:30","22:00","Prepare for tomorrow & sleep","Wind down and protect your sleep.","Rest","Important","Night")
+];
+const saturday=[
+ task("wake","06:30","06:45","Wake up & make bed","Start gently and drink water.","Personal","Normal","Morning"),
+ task("exercise","07:00","07:30","Jogging or walking","Easy movement and stretching.","Health","Important","Morning"),
+ task("breakfast","08:00","08:30","Breakfast & shower","Take your time.","Health","Normal","Morning"),
+ task("clean","09:00","10:00","House cleaning","Laundry and tidy shared spaces.","Household","Important","Home"),
+ task("hobby","10:30","12:00","Personal projects / hobby","Focused time for something you enjoy.","Learning","Normal","Personal"),
+ task("lunch","12:30","13:15","Lunch & prayer","Pause and recharge.","Personal","Important","Midday"),
+ task("family","14:00","16:00","Family / social time","Visit family or make plans.","Family","Important","Afternoon"),
+ task("relax","19:00","21:00","Dinner & relax","Enjoy your evening.","Family","Normal","Evening"),
+ task("sleep","22:00","22:15","Wind down","Prepare for the next day.","Rest","Important","Night")
+];
+const sunday=[
+ task("wake","05:30","05:45","Wake up & make bed","Drink water and freshen up.","Personal","Normal","Morning"),
+ task("jog","05:45","06:10","Jogging + stretching","Easy jog, then stretch.","Health","Important","Morning"),
+ task("breakfast","06:10","06:45","Breakfast & shower","Eat and get ready.","Health","Normal","Morning"),
+ task("send","06:50","07:30","Send wife to work","Allow time for traffic.","Family","Important","Family"),
+ task("reading","08:00","08:30","Reading","Read for 20 minutes.","Learning","Normal","Morning"),
+ task("clean","09:00","10:15","Clean the house","Laundry, bedroom and living room.","Household","Important","Home"),
+ task("project","10:30","11:45","Personal project / hobby","Enjoy focused personal time.","Learning","Optional","Personal"),
+ task("lunch","12:00","12:40","Lunch & Zohor prayer","Eat and make time for prayer.","Personal","Important","Midday"),
+ task("travel-mom","12:45","13:05","Travel to mother's house","About 20 minutes; allow for traffic.","Family","Important","Mother"),
+ task("mother","13:05","15:00","Spend time with mother","Talk, help with groceries or errands.","Family","Important","Mother"),
+ task("return","15:00","15:20","Travel home","Leave a buffer before pickup.","Family","Important","Pickup"),
+ task("rest","15:20","15:50","Rest & prepare","Get ready to leave.","Rest","Normal","Pickup"),
+ task("leave","16:00","16:30","Leave to pick up wife","Aim to arrive for her finish time.","Family","Important","Pickup"),
+ task("pickup","16:30","17:00","Pick up wife","Wife's planned finish time: 4:30 PM.","Family","Important","Family"),
+ task("evening","17:30","21:15","Dinner & quality time","Relax and spend time together.","Family","Important","Evening"),
+ task("sleep","21:30","22:00","Prepare for Monday & sleep","Wind down and aim for an early night.","Rest","Important","Night")
+];
+const defaults={0:sunday,1:work,2:work,3:work,4:work,5:work,6:saturday};
+function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v&&typeof v==="object"?v:fallback}catch(e){return fallback}}
+function migrateLegacyPlan(){
+ try{
+  const old=JSON.parse(localStorage.getItem("weekly-planner-plan-v2")||"null");
+  if(!old||typeof old!=="object")return clone(defaults);
+  const migrated={};
+  Object.keys(old).forEach(k=>{migrated[k]=(old[k]||[]).map(t=>({...t,category:t.category||categoryFromPart(t.part),priority:t.priority||"Normal"}))});
+  return migrated;
+ }catch(e){return clone(defaults)}
+}
+function categoryFromPart(part){
+ const p=String(part||"").toLowerCase();
+ if(p.includes("mother")||p.includes("family")||p.includes("pickup"))return "Family";
+ if(p.includes("work"))return "Work";
+ if(p.includes("home"))return "Household";
+ if(p.includes("morning")||p.includes("personal"))return "Personal";
+ return "Personal";
+}
+function migrateLegacyDone(){
+ try{return JSON.parse(localStorage.getItem("weekly-planner-completion-v2")||"{}")||{}}catch(e){return {}}
+}
+let templates=read(KEYS.plan,migrateLegacyPlan()),overrides=read(KEYS.over,{}),done=read(KEYS.done,migrateLegacyDone()),journals=read(KEYS.journal,{}),settings=read(KEYS.settings,{theme:"dark",weekStart:1,reminders:"off",autoShift:"on"}),
+periodic=read(KEYS.periodic,{weekly:[],monthly:[],yearly:[]}),
+periodChecks=read(KEYS.periodChecks,{}),activePeriod="weekly";
+let selected=dayStart(new Date()),editing=null,toastTimer=null,notified={};
+function dayStart(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function dateKey(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function weekday(d){return d.getDay()}
+function dayList(d=selected){return clone(overrides[dateKey(d)]||templates[weekday(d)]||[]).sort((a,b)=>(a.start||"99:99").localeCompare(b.start||"99:99"))}
+function save(key,obj){try{localStorage.setItem(key,JSON.stringify(obj));$("storageState").textContent="Saved on this device";return true}catch(e){$("storageState").textContent="Save failed";toast("Storage unavailable — export a backup");return false}}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1700)}
+function mins(t){if(!t)return null;const [h,m]=t.split(":").map(Number);return h*60+m}
+function fmt(t){if(!t)return "Anytime";let [h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`}
+function currentMinute(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+function isToday(){return dateKey(selected)===dateKey(new Date())}
+function completedIds(d=selected){return done[dateKey(d)]||[]}
+function taskStatus(t,checked){if(checked)return mins(t.end)!==null&&isToday()&&currentMinute()>=mins(t.end)?["Done late","late"]:["Completed","completed"];if(!t.start)return ["Anytime","anytime"];if(!isToday())return ["Scheduled","anytime"];const n=currentMinute();if(n<mins(t.start))return ["Upcoming","upcoming"];if(n<mins(t.end||t.start))return ["In progress","progress"];return ["Missed","missed"]}
+function timeFromMinutes(n){n=Math.max(0,Math.min(1439,n));return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function shiftRemainingAfter(completedTask){
+ if(settings.autoShift==="off"||!isToday()||!completedTask.start||!completedTask.end)return 0;
+ const delay=currentMinute()-mins(completedTask.end);if(delay<=0)return 0;
+ const list=dayList(),checks=completedIds();let changed=0;
+ list.forEach(t=>{
+  if(t.id===completedTask.id||checks.includes(t.id)||!t.start||!t.end||mins(t.start)<mins(completedTask.end))return;
+  const ns=mins(t.start)+delay,ne=mins(t.end)+delay;
+  if(ns<1440&&ne<1440){t.start=timeFromMinutes(ns);t.end=timeFromMinutes(ne);changed++}
+ });
+ if(changed){overrides[dateKey(selected)]=list;save(KEYS.over,overrides)}
+ return changed;
+}
+function reflowDraggedTasks(orderIds){
+ const current=dayList(),byId=new Map(current.map(t=>[t.id,t])),ordered=orderIds.map(id=>byId.get(id)).filter(Boolean);
+ current.forEach(t=>{if(!orderIds.includes(t.id))ordered.push(t)});
+ let cursor=null;
+ ordered.forEach(t=>{
+  if(!t.start||!t.end)return;
+  const duration=Math.max(5,mins(t.end)-mins(t.start));
+  if(cursor===null)cursor=mins(t.start);
+  t.start=timeFromMinutes(cursor);t.end=timeFromMinutes(cursor+duration);cursor+=duration+5;
+ });
+ setDayList(ordered);toast("Order updated · times adjusted");
+}
+function periodKey(period,d=selected){
+ const date=dayStart(d);
+ if(period==="yearly")return "Y:"+date.getFullYear();
+ if(period==="monthly")return "M:"+date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
+ const monday=new Date(date);const offset=(monday.getDay()-(settings.weekStart??1)+7)%7;monday.setDate(monday.getDate()-offset);
+ return "W:"+dateKey(monday);
+}
+function periodTitle(period){
+ if(period==="yearly")return "THIS YEAR · "+selected.getFullYear();
+ if(period==="monthly")return selected.toLocaleDateString(undefined,{month:"long",year:"numeric"}).toUpperCase();
+ const start=new Date(periodKey("weekly").slice(2)+"T12:00:00"),end=new Date(start);end.setDate(start.getDate()+6);
+ return start.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" – "+end.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+}
+function renderChecklists(){
+ const key=periodKey(activePeriod),items=periodic[activePeriod]||[],checks=periodChecks[key]||{};
+ $("periodLabel").textContent=activePeriod.toUpperCase();$("periodCaption").textContent=periodTitle(activePeriod);
+ const root=$("periodList");root.innerHTML="";
+ if(!items.length)root.innerHTML='<div class="empty">No items yet. Add your first '+({weekly:"weekly",monthly:"monthly",yearly:"yearly"}[activePeriod])+' checklist item below.</div>';
+ items.forEach(item=>{
+  const row=document.createElement("div");row.className="period-item"+(checks[item.id]?" checked":"");
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!checks[item.id];cb.addEventListener("change",()=>{periodChecks[key]=periodChecks[key]||{};periodChecks[key][item.id]=cb.checked;save(KEYS.periodChecks,periodChecks);renderChecklists()});
+  const label=document.createElement("label");label.textContent=item.name;
+  const del=document.createElement("button");del.type="button";del.textContent="×";del.setAttribute("aria-label","Delete "+item.name);del.addEventListener("click",()=>{if(confirm("Delete this recurring checklist item?")){periodic[activePeriod]=items.filter(x=>x.id!==item.id);save(KEYS.periodic,periodic);renderChecklists()}});
+  row.append(cb,label,del);root.append(row);
+ });
+ document.querySelectorAll("[data-period]").forEach(b=>b.classList.toggle("active",b.dataset.period===activePeriod));
+}
+
+function activeTab(name){document.querySelectorAll(".tabscreen").forEach(x=>x.classList.toggle("active",x.id==="screen-"+name));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab===name))}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{activeTab(b.dataset.tab);if(b.dataset.tab==="insights")renderInsights();if(b.dataset.tab==="journal")renderJournal();if(b.dataset.tab==="checklists")renderChecklists()}));
+document.querySelectorAll("[data-period]").forEach(b=>b.addEventListener("click",()=>{activePeriod=b.dataset.period;renderChecklists()}));
+$("periodForm").addEventListener("submit",e=>{e.preventDefault();const name=$("periodInput").value.trim();if(!name)return;periodic[activePeriod]=periodic[activePeriod]||[];periodic[activePeriod].push({id:"period-"+Date.now(),name});save(KEYS.periodic,periodic);$("periodInput").value="";renderChecklists();toast("Checklist item added")});
+function renderWeek(){
+ const root=$("week");root.innerHTML="";const start=weekStartDate(selected);
+ for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const idx=weekday(d);const b=document.createElement("button");b.className="day"+(dateKey(d)===dateKey(selected)?" active":"")+(dateKey(d)===dateKey(new Date())?" today":"");b.innerHTML=`${dayNames[idx].slice(0,3)}<b>${d.getDate()}</b>`;const total=(overrides[dateKey(d)]||templates[idx]||[]).length,doneN=(done[dateKey(d)]||[]).length;if(total&&total===doneN){const i=document.createElement("i");b.append(i)}b.addEventListener("click",()=>{selected=d;renderAll()});root.append(b)}
+}
+function weekStartDate(d){const x=dayStart(d),offset=(weekday(x)-(Number(settings.weekStart)||0)+7)%7;x.setDate(x.getDate()-offset);return x}
+function renderHeader(){
+ $("dayTitle").textContent=isToday()?"Today":dayNames[weekday(selected)];$("dateLabel").textContent=selected.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("dayKind").textContent=weekday(selected)===0||weekday(selected)===6?"WEEKEND":"WORKDAY";
+ const n=new Date();$("clock").textContent="Local time · "+n.toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"})+" · "+n.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});
+}
+function renderTasks(){
+ const root=$("taskList");root.innerHTML="";const list=dayList(),checks=completedIds();let last="";
+ if(!list.length){root.innerHTML='<div class="empty">No activities planned. Add one to get started.</div>'}
+ list.forEach(t=>{
+  const part=t.part||t.category||"Activities";if(part!==last){const g=document.createElement("div");g.className="group";g.textContent=part;root.append(g);last=part}
+  const checked=checks.includes(t.id),st=taskStatus(t,checked),row=document.createElement("div");row.className="task"+(checked?" done":"")+(st[1]==="progress"?" current":"");row.dataset.id=t.id;
+  const cb=document.createElement("input");cb.type="checkbox";cb.className="check";cb.checked=checked;cb.setAttribute("aria-label","Complete "+t.name);cb.addEventListener("change",()=>{
+   let arr=completedIds().slice();if(cb.checked&&!arr.includes(t.id))arr.push(t.id);if(!cb.checked)arr=arr.filter(x=>x!==t.id);
+   done[dateKey(selected)]=arr;save(KEYS.done,done);
+   const shifted=cb.checked?shiftRemainingAfter(t):0;renderAll();
+   if(shifted)toast("Late finish · shifted "+shifted+" remaining task"+(shifted===1?"":"s"));
+  });
+  const main=document.createElement("div"),time=document.createElement("div");time.className="time";time.textContent=t.start?fmt(t.start)+(t.end?" – "+fmt(t.end):""):"Flexible · no fixed time";
+  const name=document.createElement("div");name.className="name";name.textContent=t.name;const desc=document.createElement("div");desc.className="desc";desc.textContent=t.desc||"";
+  const meta=document.createElement("div");meta.className="taskmeta";[t.category,t.priority].filter(Boolean).forEach(v=>{const tag=document.createElement("span");tag.className="tag";tag.textContent=v;meta.append(tag)});main.append(time,name,desc,meta);
+  const right=document.createElement("div");right.className="right-actions";const badge=document.createElement("span");badge.className="status "+st[1];badge.textContent=st[0];
+  const handle=document.createElement("button");handle.type="button";handle.className="drag-handle";handle.textContent="⠿";handle.title="Drag to reorder and adjust times";handle.setAttribute("aria-label","Drag to reorder "+t.name);
+  right.append(badge,handle);row.append(cb,main,right);root.append(row);
+  handle.addEventListener("pointerdown",e=>{
+   e.preventDefault();e.stopPropagation();const dragged=row;dragged.classList.add("dragging");
+   const move=ev=>{
+    const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest(".task");
+    root.querySelectorAll(".task").forEach(x=>x.classList.remove("drop-target"));
+    if(target&&target!==dragged){target.classList.add("drop-target");const r=target.getBoundingClientRect();root.insertBefore(dragged,ev.clientY<r.top+r.height/2?target:target.nextSibling)}
+   };
+   const up=()=>{
+    document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
+    root.querySelectorAll(".task").forEach(x=>x.classList.remove("dragging","drop-target"));
+    const ids=[...root.querySelectorAll(".task")].map(x=>x.dataset.id);
+    if(ids.join("|")!==list.map(x=>x.id).join("|"))reflowDraggedTasks(ids);
+   };
+   document.addEventListener("pointermove",move,{passive:true});document.addEventListener("pointerup",up,{once:true});document.addEventListener("pointercancel",up,{once:true});
+  });
+ });
+ const n=completedIds().length,total=list.length,percent=total?Math.round(n/total*100):0,now=isToday()?currentMinute():-1;
+ $("doneCount").textContent=n+"/"+total;$("upCount").textContent=list.filter(t=>!completedIds().includes(t.id)&&t.start&&now>=0&&now<mins(t.start)).length;
+ $("missCount").textContent=list.filter(t=>!completedIds().includes(t.id)&&t.end&&now>=mins(t.end)).length;
+ $("percent").textContent=percent+"%";$("fill").style.width=percent+"%";$("taskTotal").textContent=total+" activities";
+ $("progressText").textContent=percent===100?"All planned activities checked off. Well done!":n?`${n} of ${total} activities completed. Adjust the plan if the day changes.`:"A good plan should leave room for real life.";
+}
+function renderCalendar(){
+ const root=$("weekOverview");root.innerHTML="";const start=weekStartDate(selected);
+ for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const list=overrides[dateKey(d)]||templates[weekday(d)]||[],n=(done[dateKey(d)]||[]).length;const row=document.createElement("div");row.className="listrow";const left=document.createElement("div"),b=document.createElement("strong"),s=document.createElement("small");b.textContent=dayNames[weekday(d)]+" · "+d.toLocaleDateString(undefined,{day:"numeric",month:"short"});s.textContent=list.length+" planned · "+n+" completed"+(overrides[dateKey(d)]?" · Custom day":" · Recurring routine");left.append(b,s);const btn=document.createElement("button");btn.className="btn mini";btn.textContent="Open";btn.addEventListener("click",()=>{selected=d;activeTab("today");renderAll()});row.append(left,btn);root.append(row)}
+}
+function renderInsights(){
+ const today=dayStart(new Date()),days=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);days.push(d)}
+ let all=0,doneN=0,active=0,jcount=0;const cats={};
+ const bars=$("dailyBars");bars.innerHTML="";
+ days.forEach(d=>{const list=overrides[dateKey(d)]||templates[weekday(d)]||[],checks=done[dateKey(d)]||[],c=Math.min(checks.length,list.length);all+=list.length;doneN+=c;if(c)active++;if(journals[dateKey(d)]&&(journals[dateKey(d)].wins||journals[dateKey(d)].improve||journals[dateKey(d)].note||journals[dateKey(d)].energy))jcount++;
+ const row=document.createElement("div");row.className="barrow";const label=document.createElement("span");label.textContent=d.toLocaleDateString(undefined,{weekday:"short"});const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("i");fill.style.width=(list.length?c/list.length*100:0)+"%";bar.append(fill);const val=document.createElement("b");val.textContent=c+"/"+list.length;row.append(label,bar,val);bars.append(row);
+ list.forEach(t=>{if(checks.includes(t.id)){const cat=t.category||"Other";cats[cat]=(cats[cat]||0)+1}});
+ });
+ $("weekRate").textContent=(all?Math.round(doneN/all*100):0)+"%";$("weekDone").textContent=doneN;$("activeDays").textContent=active+"/7";$("journalDays").textContent=jcount;
+ const cr=$("categoryBars");cr.innerHTML="";const entries=Object.entries(cats).sort((a,b)=>b[1]-a[1]);if(!entries.length){cr.innerHTML='<div class="empty">Complete a few activities to see your life-area balance.</div>'}
+ entries.forEach(([cat,n])=>{const row=document.createElement("div");row.className="barrow";const l=document.createElement("span");l.textContent=cat;const bar=document.createElement("div");bar.className="bar";const f=document.createElement("i");f.style.width=(n/Math.max(...entries.map(x=>x[1]))*100)+"%";bar.append(f);const v=document.createElement("b");v.textContent=n;row.append(l,bar,v);cr.append(row)});
+}
+function renderJournal(){
+ $("journalDate").textContent=selected.toLocaleDateString(undefined,{day:"numeric",month:"short"});const j=journals[dateKey(selected)]||{};$("energy").value=j.energy||"";$("wins").value=j.wins||"";$("improve").value=j.improve||"";$("note").value=j.note||"";
+}
+function renderAll(){renderHeader();renderWeek();renderTasks();renderCalendar();renderJournal();if(document.getElementById("screen-checklists")?.classList.contains("active"))renderChecklists()}
+let editingId=null;
+function openTask(t){editingId=t?t.id:null;$("dialogHeading").textContent=t?"Edit activity":"Add activity";$("fName").value=t?.name||"";$("fDesc").value=t?.desc||"";$("fStart").value=t?.start||"";$("fEnd").value=t?.end||"";$("fCategory").value=t?.category||"Personal";$("fPriority").value=t?.priority||"Normal";$("fPart").value=t?.part||"Personal";$("taskDialog").showModal()}
+$("addTask").addEventListener("click",()=>openTask(null));
+$("editTemplate").addEventListener("click",()=>{activeTab("calendar");$("weekOverview").scrollIntoView({behavior:"smooth"})});
+$("taskList").addEventListener("click",e=>{if(e.target.closest(".drag-handle"))return;const row=e.target.closest(".task");if(!row||e.target.matches("input"))return;const name=row.querySelector(".name")?.textContent;const t=dayList().find(x=>x.name===name);if(!t)return;const choice=prompt("Task options: type edit, move, or delete", "edit");if(choice==="edit")openTask(t);else if(choice==="delete"){if(confirm("Delete this activity from this date?")){setDayList(dayList().filter(x=>x.id!==t.id));renderAll()}}else if(choice==="move"){const d=prompt("Move to date (YYYY-MM-DD):",dateKey(new Date(selected.getFullYear(),selected.getMonth(),selected.getDate()+1)));if(d&&/^\\d{4}-\\d\\d-\\d\\d$/.test(d)){const dest=new Date(d+"T12:00:00");const arr=(overrides[d]||templates[weekday(dest)]||[]).slice();arr.push({...t,id:"moved-"+Date.now()});overrides[d]=arr;setDayList(dayList().filter(x=>x.id!==t.id));save(KEYS.over,overrides);renderAll();toast("Moved to "+d)}}});
+function setDayList(list){overrides[dateKey(selected)]=list;save(KEYS.over,overrides);renderAll()}
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();const start=$("fStart").value,end=$("fEnd").value;if((start&&!end)||(!start&&end)||(start&&end&&end<=start)){alert("Add both start and end times, or leave both blank. End must be later than start.");return}const list=dayList();const obj={id:editingId||"task-"+Date.now(),name:$("fName").value.trim(),desc:$("fDesc").value.trim(),start,end,category:$("fCategory").value,priority:$("fPriority").value,part:$("fPart").value.trim()||$("fCategory").value};if(editingId){const i=list.findIndex(t=>t.id===editingId);if(i>=0)list[i]=obj}else list.push(obj);setDayList(list);$("taskDialog").close();toast("Activity saved for this date")});
+$("cancelDialog").addEventListener("click",()=>$("taskDialog").close());
+$("resetChecks").addEventListener("click",()=>{if(confirm("Clear checkmarks for this date only?")){done[dateKey(selected)]=[];save(KEYS.done,done);renderAll()}});
+$("saveAsTemplate").addEventListener("click",()=>$("templateDialog").showModal());$("cancelTemplate").addEventListener("click",()=>$("templateDialog").close());
+$("confirmTemplate").addEventListener("click",()=>{templates[weekday(selected)]=dayList();save(KEYS.plan,templates);$("templateDialog").close();toast("Recurring routine updated")});
+$("clearOverride").addEventListener("click",()=>{if(!overrides[dateKey(selected)]){toast("This date already uses its recurring routine");return}if(confirm("Remove custom changes for this date and use the recurring routine?")){delete overrides[dateKey(selected)];save(KEYS.over,overrides);renderAll()}});
+$("saveJournal").addEventListener("click",()=>{journals[dateKey(selected)]={energy:$("energy").value,wins:$("wins").value,improve:$("improve").value,note:$("note").value};save(KEYS.journal,journals);toast("Reflection saved")});
+$("theme").value=settings.theme||"dark";$("weekStart").value=String(settings.weekStart??1);$("reminders").value=settings.reminders||"off";
+function applyTheme(){$("autoShift").value=settings.autoShift||"on";document.body.classList.toggle("light",settings.theme==="light");$("theme").value=settings.theme}
+applyTheme();
+$("saveSettings").addEventListener("click",()=>{settings={theme:$("theme").value,weekStart:Number($("weekStart").value),reminders:$("reminders").value,autoShift:$("autoShift").value};save(KEYS.settings,settings);applyTheme();renderAll();toast("Settings saved")});
+$("enableNotifications").addEventListener("click",async()=>{if(!("Notification"in window)){toast("Notifications are not supported by this browser");return}try{const p=await Notification.requestPermission();toast(p==="granted"?"Browser notifications enabled":"Notification permission not granted")}catch(e){toast("Could not request notification permission")}});
+function exportBackup(){const data={app:"My Life Planner",version:4,exportedAt:new Date().toISOString(),templates,overrides,done,journals,settings,periodic,periodChecks};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="my-life-planner-backup-"+dateKey(new Date())+".json";a.click();URL.revokeObjectURL(url);toast("Backup exported")}
+$("exportData").addEventListener("click",exportBackup);$("importData").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||!d.templates||!d.done)throw new Error("Invalid backup");if(!confirm("Import this backup and replace the planner data currently stored in this browser?"))return;templates=d.templates;overrides=d.overrides||{};done=d.done||{};journals=d.journals||{};settings=d.settings||settings;periodic=d.periodic||periodic;periodChecks=d.periodChecks||periodChecks;save(KEYS.periodic,periodic);save(KEYS.periodChecks,periodChecks);save(KEYS.plan,templates);save(KEYS.over,overrides);save(KEYS.done,done);save(KEYS.journal,journals);save(KEYS.settings,settings);applyTheme();renderAll();toast("Backup restored")}catch(err){alert("Could not import this file. Please choose a valid My Life Planner JSON backup.")}finally{e.target.value=""}});
+$("restoreDefaults").addEventListener("click",()=>{if(confirm("Restore the original weekday and weekend templates? Date-specific overrides, checkmarks and journal entries will remain.")){templates=clone(defaults);save(KEYS.plan,templates);renderAll();toast("Default routines restored")}});
+function reminderCheck(){if(settings.reminders!=="on"||!isToday())return;const n=currentMinute();dayList().forEach(t=>{if(!t.start||completedIds().includes(t.id))return;const key=dateKey(selected)+":"+t.id;if(n>=mins(t.start)&&n<mins(t.start)+2&&!notified[key]){notified[key]=true;toast("Coming up: "+t.name);if("Notification"in window&&Notification.permission==="granted")new Notification("My Life Planner",{body:t.name+" is scheduled now."})}})}
+function tick(){const n=new Date();$("clock").textContent="Local time · "+n.toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"})+" · "+n.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"});if(dateKey(selected)===dateKey(n))renderTasks();reminderCheck()}
+renderAll();tick();setInterval(tick,15000);
+})();
+</script>
+</body>
+</html>
